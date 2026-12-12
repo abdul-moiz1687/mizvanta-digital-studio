@@ -1,5 +1,8 @@
 import { Facebook, Github, Globe, Instagram, Linkedin, MessageCircle, Twitter } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import mizvantaLogo from "@/assets/mizvanta-tech-logo.png.asset.json";
 import { projectInquiryHref } from "@/lib/project-inquiry";
 import StudioScrollSection from "./StudioScrollSection";
@@ -108,6 +111,42 @@ function ExternalLinkList({ links }: { links: readonly SocialLink[] }) {
 }
 
 export function MizvantaHomePage() {
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const motion = gsap.matchMedia(main);
+
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      main.querySelectorAll<HTMLElement>("[data-home-reveal]").forEach((section) => {
+        const items = gsap.utils.toArray<HTMLElement>("[data-home-reveal-item]", section);
+        const targets = items.length ? items : [section];
+
+        gsap.fromTo(
+          targets,
+          { autoAlpha: 0, y: 22 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.68,
+            stagger: items.length > 1 ? 0.09 : 0,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 86%",
+              once: true,
+            },
+          },
+        );
+      });
+    });
+
+    return () => motion.revert();
+  }, []);
+
   return (
     <div className="mizvanta-site">
       <a className="skip-link" href="#main-content">
@@ -144,16 +183,21 @@ export function MizvantaHomePage() {
         </div>
       </header>
 
-      <main id="main-content">
+      <main id="main-content" ref={mainRef}>
         <StudioScrollSection />
 
-        <section className="brand-statement" id="brand-statement" aria-labelledby="brand-heading">
+        <section
+          className="brand-statement"
+          id="brand-statement"
+          aria-labelledby="brand-heading"
+          data-home-reveal
+        >
           <div className="section-frame brand-statement__inner">
-            <div className="brand-statement__lead">
+            <div className="brand-statement__lead" data-home-reveal-item>
               <p className="eyebrow">A creative technology studio · Pakistan &amp; worldwide</p>
               <h2 id="brand-heading">Digital experiences, built with purpose.</h2>
             </div>
-            <div className="brand-statement__aside">
+            <div className="brand-statement__aside" data-home-reveal-item>
               <p>
                 Mizvanta Tech builds purposeful digital solutions for brands in Pakistan and markets
                 worldwide, bringing engineering and design together to solve real needs.
@@ -165,18 +209,25 @@ export function MizvantaHomePage() {
           </div>
         </section>
 
-        <section className="work-section section-frame" id="work" aria-labelledby="work-heading">
+        <section
+          className="work-section section-frame"
+          id="work"
+          aria-labelledby="work-heading"
+          data-home-reveal
+        >
           <div className="section-heading">
-            <div>
+            <div data-home-reveal-item>
               <p className="eyebrow">Selected work</p>
               <h2 id="work-heading">Ideas, explored with intent.</h2>
             </div>
-            <p className="section-heading__note">Selected projects—not client case studies.</p>
+            <p className="section-heading__note" data-home-reveal-item>
+              Selected projects—not client case studies.
+            </p>
           </div>
 
           <div className="project-grid">
             {projects.map((project) => (
-              <article className="project-card" key={project.name}>
+              <article className="project-card" key={project.name} data-home-reveal-item>
                 <img
                   src={project.image}
                   alt={project.name}
@@ -198,9 +249,14 @@ export function MizvantaHomePage() {
           </div>
         </section>
 
-        <section className="services-section" id="services" aria-labelledby="services-heading">
+        <section
+          className="services-section"
+          id="services"
+          aria-labelledby="services-heading"
+          data-home-reveal
+        >
           <div className="section-frame">
-            <div className="section-heading section-heading--services">
+            <div className="section-heading section-heading--services" data-home-reveal-item>
               <div>
                 <p className="eyebrow">What we build</p>
                 <h2 id="services-heading">Digital foundations for what comes next.</h2>
@@ -213,7 +269,7 @@ export function MizvantaHomePage() {
 
             <div className="service-list">
               {services.map((service) => (
-                <article className="service-row" key={service.number}>
+                <article className="service-row" key={service.number} data-home-reveal-item>
                   <span className="service-row__number">{service.number}</span>
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
@@ -224,20 +280,25 @@ export function MizvantaHomePage() {
           </div>
         </section>
 
-        <section className="process-section section-frame" id="approach" aria-labelledby="process-heading">
+        <section
+          className="process-section section-frame"
+          id="approach"
+          aria-labelledby="process-heading"
+          data-home-reveal
+        >
           <div className="section-heading">
-            <div>
+            <div data-home-reveal-item>
               <p className="eyebrow">A clear way forward</p>
               <h2 id="process-heading">From first conversation to launch.</h2>
             </div>
-            <p className="section-heading__note">
+            <p className="section-heading__note" data-home-reveal-item>
               A considered process keeps the work focused and the next step visible.
             </p>
           </div>
 
           <ol className="process-grid">
             {processSteps.map((step) => (
-              <li className="process-step" key={step.number}>
+              <li className="process-step" key={step.number} data-home-reveal-item>
                 <span className="process-step__number">{step.number}</span>
                 <h3>{step.name}</h3>
                 <p>{step.text}</p>
@@ -246,9 +307,14 @@ export function MizvantaHomePage() {
           </ol>
         </section>
 
-        <section className="founder-section" id="founder" aria-labelledby="founder-heading">
+        <section
+          className="founder-section"
+          id="founder"
+          aria-labelledby="founder-heading"
+          data-home-reveal
+        >
           <div className="section-frame founder-section__inner">
-            <div className="founder-photo-wrap">
+            <div className="founder-photo-wrap" data-home-reveal-item>
               <img
                 src="/founder/abdul-moiz.png"
                 alt="Abdul Moiz - Founder & CEO"
@@ -257,7 +323,7 @@ export function MizvantaHomePage() {
               <p className="founder-photo-caption">Abdul Moiz · Karachi, Pakistan</p>
             </div>
 
-            <div className="founder-copy">
+            <div className="founder-copy" data-home-reveal-item>
               <p className="eyebrow">The person behind the studio</p>
               <h2 id="founder-heading">A learning journey, made into something of my own.</h2>
               <p className="founder-copy__intro">
@@ -279,8 +345,13 @@ export function MizvantaHomePage() {
           </div>
         </section>
 
-        <section className="faq-section section-frame" id="faq" aria-labelledby="faq-heading">
-          <div className="faq-section__intro">
+        <section
+          className="faq-section section-frame"
+          id="faq"
+          aria-labelledby="faq-heading"
+          data-home-reveal
+        >
+          <div className="faq-section__intro" data-home-reveal-item>
             <p className="eyebrow">A few useful answers</p>
             <h2 id="faq-heading">Good to know.</h2>
             <p>Have a different question? Tell us what you’re thinking about.</p>
@@ -290,25 +361,25 @@ export function MizvantaHomePage() {
           </div>
 
           <div className="faq-list">
-            <details>
+            <details data-home-reveal-item>
               <summary>What does Mizvanta Tech create?</summary>
               <p>
                 We work across website design and development, e-commerce, custom web applications,
                 WordPress, and SEO foundations.
               </p>
             </details>
-            <details>
+            <details data-home-reveal-item>
               <summary>How do I start a project conversation?</summary>
               <p>
                 Use a Start a Project link to open your email app with a short message template, or
                 message us directly on WhatsApp.
               </p>
             </details>
-            <details>
+            <details data-home-reveal-item>
               <summary>Where is Mizvanta Tech based?</summary>
               <p>Mizvanta Tech is based in Karachi, Pakistan.</p>
             </details>
-            <details>
+            <details data-home-reveal-item>
               <summary>Are the projects shown here client work?</summary>
               <p>
                 Firebite, Shop.Co, Applio, TimeNest, and VOIDØ are projects from our portfolio, not
@@ -318,14 +389,19 @@ export function MizvantaHomePage() {
           </div>
         </section>
 
-        <section className="contact-section" id="contact" aria-labelledby="contact-heading">
+        <section
+          className="contact-section"
+          id="contact"
+          aria-labelledby="contact-heading"
+          data-home-reveal
+        >
           <div className="section-frame contact-section__inner">
-            <div>
+            <div data-home-reveal-item>
               <p className="eyebrow">Have an idea?</p>
               <h2 id="contact-heading">Let’s make it meaningful.</h2>
               <p>Share what you’re building. We’ll take it from there, one clear step at a time.</p>
             </div>
-            <div className="contact-actions">
+            <div className="contact-actions" data-home-reveal-item>
               <a className="button button--ivory" href={projectInquiryHref}>
                 Start a project <span aria-hidden="true">↗</span>
               </a>
