@@ -232,6 +232,8 @@ export function MizvantaHomePage() {
                   src={project.image}
                   alt={project.name}
                   className="w-full h-auto rounded-lg object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="project-card__copy">
                   <div>
@@ -319,6 +321,8 @@ export function MizvantaHomePage() {
                 src="/founder/abdul-moiz.png"
                 alt="Abdul Moiz - Founder & CEO"
                 className="w-full h-full object-cover rounded-2xl"
+                loading="lazy"
+                decoding="async"
               />
               <p className="founder-photo-caption">Abdul Moiz · Karachi, Pakistan</p>
             </div>
