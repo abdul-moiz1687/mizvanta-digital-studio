@@ -1,5 +1,5 @@
-import { createFileRoute, getRouterInstance } from "@tanstack/react-router";
-import { sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
+import { createFileRoute } from "@tanstack/react-router";
+import { sitemapXML } from "@/lib/sitemap";
 
 const BASE_URL = "https://mizvanta-digital-studio.lovable.app";
 
@@ -8,15 +8,8 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const router = await getRouterInstance();
-        const entries: SitemapEntry[] = sitemapStaticPaths(router).map((path) => ({ path }));
-        if (entries.length === 0) {
-          return new Response("No discoverable pages are included in this sitemap.", {
-            status: 404,
-            headers: { "Cache-Control": "no-store" },
-          });
-        }
-        return new Response(sitemapXML(BASE_URL, entries), {
+        const xml = sitemapXML(BASE_URL, [{ path: "/" }]);
+        return new Response(xml, {
           headers: {
             "Content-Type": "application/xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600",
