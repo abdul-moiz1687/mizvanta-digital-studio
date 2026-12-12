@@ -1,6 +1,6 @@
 import mizvantaLogo from "@/assets/mizvanta-tech-logo.png.asset.json";
 import { projectInquiryHref } from "@/lib/project-inquiry";
-import { StudioJourney } from "./StudioJourney";
+import StudioScrollSection from "./StudioScrollSection";
 
 const services = [
   {
@@ -129,7 +129,7 @@ export function MizvantaHomePage() {
       </header>
 
       <main id="main-content">
-        <StudioJourney />
+        <StudioScrollSection />
 
         <section className="brand-statement" id="brand-statement" aria-labelledby="brand-heading">
           <div className="section-frame brand-statement__inner">
