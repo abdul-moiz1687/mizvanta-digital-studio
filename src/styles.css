@@ -270,13 +270,19 @@
 .site-nav a {
   color: #d7dcd5;
   font-size: 13px;
-  transition: color 180ms ease;
+  transition: color 180ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .site-nav a:hover,
+.site-nav a:focus-visible,
 .text-link:hover,
 .site-footer a:hover {
   color: var(--mz-copper);
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  transform: translate3d(0, -2px, 0);
 }
 
 .button {
@@ -479,21 +485,44 @@
   padding: 12px 15px;
   color: var(--mz-ivory);
   font-size: 12px;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-tour__skip:hover,
+.studio-tour__skip:focus-visible {
+  transform: translate3d(0, -3px, 0);
+  border-color: var(--mz-ivory);
+  background-color: rgb(16 26 24 / 82%);
 }
 
 .studio-tour__copy {
   position: absolute;
   z-index: 4;
-  bottom: clamp(100px, 17vh, 190px);
-  left: clamp(32px, 9vw, 140px);
-  width: min(720px, calc(100% - 64px));
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 32px;
+  pointer-events: none;
+  text-align: center;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.95), 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.studio-tour__copy--lower {
+  align-items: flex-end;
+  padding: 32px 32px clamp(96px, 14vh, 144px);
 }
 
 .studio-tour__step {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  width: min(720px, 100%);
   visibility: hidden;
   opacity: 0;
   transform: translateY(16px);
@@ -508,32 +537,47 @@
 }
 
 .studio-tour__eyebrow {
-  color: #d6b49b;
+  color: #d4dee8;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 500;
 }
 
 .studio-tour__step h1,
 .studio-tour__step h2 {
   max-width: 13ch;
   margin: 0;
-  color: var(--mz-ivory);
+  color: #ffffff;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(44px, 7.4vw, 94px);
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: -0.065em;
   line-height: 0.99;
   text-wrap: balance;
-  text-shadow: 0 4px 30px rgb(0 0 0 / 28%);
 }
 
 .studio-tour__description {
   max-width: 470px;
   margin: 20px 0 0;
-  color: #e1e2d9;
+  color: #d4dee8;
+  font-family: "DM Sans", sans-serif;
   font-size: clamp(14px, 1.5vw, 17px);
+  font-weight: 500;
   line-height: 1.7;
 }
 
 .studio-tour__cta {
   margin-top: 25px;
+  pointer-events: auto;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-tour__cta:hover,
+.studio-tour__cta:focus-visible {
+  transform: translate3d(0, -3px, 0);
 }
 
 .studio-tour__scroll-hint,
@@ -1326,12 +1370,6 @@
 
   .studio-tour__stage {
     min-height: 500px;
-  }
-
-  .studio-tour__copy {
-    bottom: 105px;
-    left: 22px;
-    width: calc(100% - 44px);
   }
 
   .studio-tour__step h1,

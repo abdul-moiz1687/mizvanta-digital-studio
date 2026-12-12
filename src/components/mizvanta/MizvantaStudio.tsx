@@ -45,7 +45,8 @@ const Slab = memo(function Slab({
 function StudioEnvironment() {
   return (
     <Environment resolution={64} frames={1} background={false}>
-      <Lightformer form="rect" intensity={0.7} color={COLORS.cyan} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[16, 3, 1]} />
+      <Lightformer form="rect" intensity={1.2} color={COLORS.cyan} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[16, 3, 1]} />
+      <Lightformer form="rect" intensity={0.6} color="#ffffff" position={[0, 4, 12]} scale={[12, 2, 1]} />
       <Lightformer form="rect" intensity={0.4} color="#8bbbc9" position={[0, 3, -10]} scale={[8, 2, 1]} />
     </Environment>
   );
@@ -66,16 +67,24 @@ function StudioShell() {
   );
 }
 
-function GlassPartition({ position, width, lowPower }: { position: V3; width: number; lowPower: boolean }) {
+function GlassPartition({ position, width }: { position: V3; width: number }) {
   return (
     <group position={position}>
       <mesh>
         <boxGeometry args={[width, 3.2, 0.035]} />
-        {lowPower ? (
-          <meshPhysicalMaterial color="#b8d4de" transparent opacity={0.1} roughness={0.2} depthWrite={false} />
-        ) : (
-          <meshPhysicalMaterial color="#b8d4de" transparent opacity={0.18} roughness={0.12} transmission={0.85} thickness={0.5} />
-        )}
+        <meshPhysicalMaterial
+          color="#e6f7ff"
+          transparent
+          opacity={0.35}
+          roughness={0.05}
+          metalness={0.1}
+          transmission={0.96}
+          thickness={0.8}
+          ior={1.48}
+          clearcoat={1}
+          clearcoatRoughness={0.04}
+          depthWrite={false}
+        />
       </mesh>
       <Slab position={[0, -1.55, 0]} scale={[width, 0.06, 0.08]} material={materials.metal} />
       <Slab position={[0, -1.48, 0.045]} scale={[width, 0.012, 0.006]} material={materials.glow} />
@@ -179,15 +188,15 @@ function Desk({ position, rotation = 0, kind = "design" }: { position: V3; rotat
   );
 }
 
-function RoomZones({ lowPower }: { lowPower: boolean }) {
+function RoomZones() {
   return (
     <group>
-      <GlassPartition position={[-6, 1.6, 17]} width={8} lowPower={lowPower} />
-      <GlassPartition position={[6, 1.6, 17]} width={8} lowPower={lowPower} />
+      <GlassPartition position={[-6, 1.6, 17]} width={8} />
+      <GlassPartition position={[6, 1.6, 17]} width={8} />
       <Desk position={[-3.4, 0, 8]} rotation={0.35} />
       <Desk position={[3.4, 0, 5]} rotation={-0.35} />
-      <GlassPartition position={[-6, 1.6, 1]} width={8} lowPower={lowPower} />
-      <GlassPartition position={[6, 1.6, 1]} width={8} lowPower={lowPower} />
+      <GlassPartition position={[-6, 1.6, 1]} width={8} />
+      <GlassPartition position={[6, 1.6, 1]} width={8} />
       <Desk position={[-3.2, 0, -5]} rotation={0.5} kind="code" />
       <Desk position={[3.2, 0, -8]} rotation={-0.5} kind="code" />
       {Array.from({ length: 10 }, (_, i) => (
@@ -268,7 +277,7 @@ function CameraRig({ progress }: { progress: number }) {
   }, [progress, invalidate]);
 
   useFrame((_, dt) => {
-    current.current += (target.current - current.current) * (1 - Math.exp(-Math.min(dt, 0.1) * 7));
+    current.current += (target.current - current.current) * (1 - Math.exp(-Math.min(dt, 0.1) * 2.2));
     const t = THREE.MathUtils.clamp(current.current, 0, 1);
     curve.getPoint(t, camera.position);
     const look = curve.getPoint(Math.min(1, t + 0.035));
@@ -290,7 +299,7 @@ function Animator({ enabled }: { enabled: boolean }) {
   return null;
 }
 
-export function MizvantaStudioScene({ progress = 0, lowPower = false, animate = true }: StudioProps) {
+export function MizvantaStudioScene({ progress = 0, animate = true }: StudioProps) {
   return (
     <>
       <color attach="background" args={[COLORS.background]} />
@@ -298,7 +307,7 @@ export function MizvantaStudioScene({ progress = 0, lowPower = false, animate = 
       <ambientLight intensity={0.35} />
       <StudioEnvironment />
       <StudioShell />
-      <RoomZones lowPower={lowPower} />
+      <RoomZones />
       <FeatureWall />
       <pointLight position={[0, 3, 16]} intensity={18} distance={18} color="#9fdcf0" />
       <pointLight position={[0, 3, -12]} intensity={12} distance={16} color={COLORS.cyan} />
