@@ -1,3 +1,5 @@
+import { Facebook, Github, Globe, Instagram, Linkedin, MessageCircle, Twitter } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import mizvantaLogo from "@/assets/mizvanta-tech-logo.png.asset.json";
 import { projectInquiryHref } from "@/lib/project-inquiry";
 import StudioScrollSection from "./StudioScrollSection";
@@ -33,27 +35,33 @@ const services = [
 const projects = [
   {
     name: "Firebite",
-    type: "Digital experience concept",
-    description: "A bold food-brand concept with a direct route from first impression to menu.",
-    art: "firebite",
-    mark: "F",
-    detail: "MADE FOR BIG FLAVOUR",
+    image: "/projects/firebite.png",
+    type: "Full-Stack Restaurant Ordering",
+    stack: ["Next.js 14", "Tailwind CSS", "Upstash Redis", "Gemini AI"],
   },
   {
     name: "Shop.Co",
-    type: "E-commerce concept",
-    description: "A considered storefront concept designed to make browsing feel effortless.",
-    art: "shopco",
-    mark: "shop.co",
-    detail: "OBJECTS FOR EVERY DAY",
+    image: "/projects/shop-co.png",
+    type: "Full-Stack E-Commerce Platform",
+    stack: ["React", "Node.js", "Express", "MongoDB", "Tailwind"],
   },
   {
     name: "Applio",
-    type: "Product concept",
-    description: "A digital product concept exploring a calmer way to bring work together.",
-    art: "applio",
-    mark: "a.",
-    detail: "MAKE ROOM TO FOCUS",
+    image: "/projects/applio.png",
+    type: "Appliance Lifecycle & QR SaaS",
+    stack: ["Next.js", "TypeScript", "Cloudinary", "Tailwind"],
+  },
+  {
+    name: "TimeNest",
+    image: "/projects/timenest.png",
+    type: "3D Interactive Clock Store",
+    stack: ["React", "Three.js", "Tailwind CSS"],
+  },
+  {
+    name: "VOIDØ",
+    image: "/projects/voido.png",
+    type: "Luxury Streetwear Experience",
+    stack: ["React", "Tailwind CSS", "Firebase"],
   },
 ];
 
@@ -64,26 +72,34 @@ const processSteps = [
   { number: "04", name: "Launch", text: "We prepare your work for launch and make the next steps clear." },
 ];
 
-const founderSocials = [
-  { label: "Founder LinkedIn", href: "https://www.linkedin.com/in/abdul-moiz-5108b3391/" },
-  { label: "GitHub", href: "https://github.com/abdul-moiz1687" },
-  { label: "Personal portfolio", href: "https://abdulmoizdev.vercel.app/" },
+type SocialLink = { label: string; href: string; icon: LucideIcon };
+
+const founderSocials: SocialLink[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/abdul-moiz-5108b3391/", icon: Linkedin },
+  { label: "GitHub", href: "https://github.com/abdul-moiz1687", icon: Github },
+  { label: "Portfolio", href: "https://abdulmoizdev.vercel.app/", icon: Globe },
+  { label: "WhatsApp", href: "https://wa.me/923170315120", icon: MessageCircle },
 ];
 
-const companySocials = [
-  { label: "Company LinkedIn", href: "https://www.linkedin.com/company/mizvanta-tech/" },
-  { label: "Instagram", href: "https://www.instagram.com/mizvanta_tech/" },
-  { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61596916565410" },
-  { label: "X", href: "https://x.com/mizvanta_tech" },
+const companySocials: SocialLink[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/mizvanta-tech/", icon: Linkedin },
+  { label: "Instagram", href: "https://www.instagram.com/mizvanta_tech/", icon: Instagram },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61596916565410",
+    icon: Facebook,
+  },
+  { label: "Twitter", href: "https://x.com/mizvanta_tech", icon: Twitter },
 ];
 
-function ExternalLinkList({ links }: { links: typeof founderSocials }) {
+function ExternalLinkList({ links }: { links: readonly SocialLink[] }) {
   return (
     <ul className="social-list">
-      {links.map(({ label, href }) => (
-        <li key={label}>
-          <a href={href} target="_blank" rel="noreferrer noopener">
-            {label} <span aria-hidden="true">↗</span>
+      {links.map(({ label, href, icon: Icon }) => (
+        <li key={href}>
+          <a className="social-badge" href={href} target="_blank" rel="noreferrer noopener">
+            <Icon size={16} aria-hidden="true" />
+            <span>{label}</span>
           </a>
         </li>
       ))}
@@ -155,32 +171,27 @@ export function MizvantaHomePage() {
               <p className="eyebrow">Selected work</p>
               <h2 id="work-heading">Ideas, explored with intent.</h2>
             </div>
-            <p className="section-heading__note">
-              Independent concept studies—not client case studies.
-            </p>
+            <p className="section-heading__note">Selected projects—not client case studies.</p>
           </div>
 
           <div className="project-grid">
-            {projects.map((project, index) => (
+            {projects.map((project) => (
               <article className="project-card" key={project.name}>
-                <div
-                  className={`project-card__art project-card__art--${project.art}`}
-                  aria-hidden="true"
-                >
-                  <div className="project-card__mock-window">
-                    <span className="project-card__mock-brand">{project.mark}</span>
-                    <span className="project-card__mock-detail">{project.detail}</span>
-                    <span className="project-card__mock-action">Explore <span>↗</span></span>
-                    <span className="project-card__mock-shape" />
-                  </div>
-                  <span className="project-card__index">0{index + 1}</span>
-                </div>
+                <img
+                  src={project.image}
+                  alt={project.name}
+                  className="w-full h-auto rounded-lg object-cover"
+                />
                 <div className="project-card__copy">
                   <div>
                     <p className="eyebrow">{project.type}</p>
                     <h3>{project.name}</h3>
                   </div>
-                  <p>{project.description}</p>
+                  <ul className="project-card__stack" aria-label={`${project.name} technologies`}>
+                    {project.stack.map((technology) => (
+                      <li key={technology}>{technology}</li>
+                    ))}
+                  </ul>
                 </div>
               </article>
             ))}
@@ -238,15 +249,11 @@ export function MizvantaHomePage() {
         <section className="founder-section" id="founder" aria-labelledby="founder-heading">
           <div className="section-frame founder-section__inner">
             <div className="founder-photo-wrap">
-              <div
-                className="founder-photo-placeholder"
-                role="img"
-                aria-label="Space reserved for Abdul Moiz’s founder photograph"
-              >
-                <span className="founder-photo-placeholder__mark" aria-hidden="true">MA</span>
-                <span className="founder-photo-placeholder__label">Founder photograph</span>
-                <span className="founder-photo-placeholder__note">Space reserved for your portrait</span>
-              </div>
+              <img
+                src="/founder/abdul-moiz.png"
+                alt="Abdul Moiz - Founder & CEO"
+                className="w-full h-full object-cover rounded-2xl"
+              />
               <p className="founder-photo-caption">Abdul Moiz · Karachi, Pakistan</p>
             </div>
 
@@ -304,8 +311,8 @@ export function MizvantaHomePage() {
             <details>
               <summary>Are the projects shown here client work?</summary>
               <p>
-                Firebite, Shop.Co, and Applio are independent concept studies, clearly presented as
-                concepts rather than client case studies.
+                Firebite, Shop.Co, Applio, TimeNest, and VOIDØ are projects from our portfolio, not
+                client case studies.
               </p>
             </details>
           </div>
