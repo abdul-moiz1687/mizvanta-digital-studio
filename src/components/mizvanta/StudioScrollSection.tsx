@@ -54,7 +54,7 @@ export default function StudioScrollSection() {
             <p className="studio-tour__eyebrow">01 / THE ENTRANCE</p>
             <h1>We create digital experiences.</h1>
             <p className="studio-tour__description">
-              A creative technology studio in Karachi, building with purpose.
+              A creative technology studio, building with purpose.
             </p>
           </div>
           <div className={`studio-tour__step${activeScene === 1 ? " is-active" : ""}`}>

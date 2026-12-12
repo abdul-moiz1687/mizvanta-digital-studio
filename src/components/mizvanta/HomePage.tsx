@@ -111,7 +111,7 @@ export function MizvantaHomePage() {
             />
             <span className="brand-lockup__text">
               <strong>MIZVANTA TECH</strong>
-              <span>Digital Studio · Worldwide &amp; PK</span>
+              <span>Digital Studio</span>
             </span>
           </a>
 
