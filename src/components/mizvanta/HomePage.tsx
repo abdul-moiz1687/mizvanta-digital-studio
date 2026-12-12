@@ -1,6 +1,16 @@
-import { Facebook, Github, Globe, Instagram, Linkedin, MessageCircle, Twitter } from "lucide-react";
+import {
+  Facebook,
+  Github,
+  Globe,
+  Instagram,
+  Linkedin,
+  Menu,
+  MessageCircle,
+  Twitter,
+  X,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import mizvantaLogo from "@/assets/mizvanta-tech-logo.png.asset.json";
@@ -112,6 +122,18 @@ function ExternalLinkList({ links }: { links: readonly SocialLink[] }) {
 
 export function MizvantaHomePage() {
   const mainRef = useRef<HTMLElement>(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMobileMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     const main = mainRef.current;
@@ -170,16 +192,44 @@ export function MizvantaHomePage() {
             </span>
           </a>
 
-          <nav className="site-nav" aria-label="Main navigation">
+          <nav
+            className={`site-nav${isMobileMenuOpen ? " site-nav--open" : ""}`}
+            id="mobile-navigation"
+            aria-label="Main navigation"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             <a href="#work">Work</a>
             <a href="#services">Services</a>
             <a href="#founder">About</a>
             <a href="#contact">Contact</a>
+            <a
+              className="button button--small button--copper site-nav__project-cta"
+              href={projectInquiryHref}
+            >
+              Start a project <span aria-hidden="true">↗</span>
+            </a>
           </nav>
 
-          <a className="button button--small button--copper site-header__cta" href={projectInquiryHref}>
+          <a
+            className="button button--small button--copper site-header__cta"
+            href={projectInquiryHref}
+          >
             Start a project <span aria-hidden="true">↗</span>
           </a>
+          <button
+            className="mobile-menu-toggle"
+            type="button"
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
+          >
+            {isMobileMenuOpen ? (
+              <X size={22} aria-hidden="true" />
+            ) : (
+              <Menu size={22} aria-hidden="true" />
+            )}
+          </button>
         </div>
       </header>
 

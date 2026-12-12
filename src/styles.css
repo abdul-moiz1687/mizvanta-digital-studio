@@ -279,10 +279,42 @@
 }
 
 .site-nav {
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
   justify-content: center;
   gap: clamp(18px, 3vw, 42px);
   perspective: 700px;
+}
+
+.site-nav .site-nav__project-cta,
+.mobile-menu-toggle {
+  display: none;
+}
+
+.mobile-menu-toggle {
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(112 232 218 / 18%);
+  border-radius: 4px;
+  background: rgb(112 232 218 / 5%);
+  color: var(--mz-ivory);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.mobile-menu-toggle:hover,
+.mobile-menu-toggle:focus-visible {
+  border-color: rgb(112 232 218 / 48%);
+  background: rgb(112 232 218 / 10%);
+  color: var(--mz-neon);
+}
+
+.mobile-menu-toggle:focus-visible {
+  outline: 2px solid var(--mz-neon);
+  outline-offset: 3px;
 }
 
 .site-nav a {
@@ -1276,16 +1308,68 @@
   }
 
   .site-nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-content: flex-start;
-    gap: clamp(20px, 6vw, 42px);
-    padding: 9px 0 3px;
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: flex;
+    max-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-bottom: 0 solid rgb(112 232 218 / 12%);
+    padding: 0 clamp(20px, 5vw, 32px);
+    background: rgb(10 17 15 / 94%);
+    box-shadow: 0 16px 32px rgb(3 9 8 / 22%);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      max-height 280ms ease,
+      opacity 180ms ease,
+      padding 280ms ease,
+      transform 220ms ease,
+      visibility 0s linear 280ms;
+    backdrop-filter: blur(20px) saturate(140%);
+  }
+
+  .site-nav--open {
+    max-height: min(80dvh, 360px);
+    border-bottom-width: 1px;
+    padding-block: 12px 18px;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition:
+      max-height 280ms ease,
+      opacity 180ms ease,
+      padding 280ms ease,
+      transform 220ms ease,
+      visibility 0s;
+  }
+
+  .site-nav a {
+    min-height: 44px;
+    padding-inline: 8px;
+  }
+
+  .site-nav__project-cta {
+    display: inline-flex;
+    align-self: stretch;
+    margin-top: 8px;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .site-header__cta {
-    grid-column: 2;
-    grid-row: 1;
+    display: none;
   }
 
   .brand-statement__inner {
@@ -1334,17 +1418,6 @@
 
   .site-header__inner {
     gap: 0 10px;
-  }
-
-  .site-nav {
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .site-nav a {
-    min-height: 42px;
-    padding-inline: 0;
-    font-size: 11px;
   }
 
   .button--small {
