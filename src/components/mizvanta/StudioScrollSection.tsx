@@ -46,9 +46,6 @@ export default function StudioScrollSection() {
             </Suspense>
           ) : null}
         </div>
-        <a className="studio-tour__skip" href="#brand-statement">
-          Skip the studio tour <span aria-hidden="true">↗</span>
-        </a>
         <div className="studio-tour__copy studio-tour__copy--lower" aria-live="polite">
           <div className={`studio-tour__step${activeScene === 0 ? " is-active" : ""}`}>
             <p className="studio-tour__eyebrow">01 / THE ENTRANCE</p>
