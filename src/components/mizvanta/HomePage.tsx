@@ -111,7 +111,7 @@ export function MizvantaHomePage() {
             />
             <span className="brand-lockup__text">
               <strong>MIZVANTA TECH</strong>
-              <span>Digital studio · Karachi</span>
+              <span>Digital Studio · Worldwide &amp; PK</span>
             </span>
           </a>
 
@@ -134,13 +134,13 @@ export function MizvantaHomePage() {
         <section className="brand-statement" id="brand-statement" aria-labelledby="brand-heading">
           <div className="section-frame brand-statement__inner">
             <div className="brand-statement__lead">
-              <p className="eyebrow">A creative technology studio · Karachi, Pakistan</p>
+              <p className="eyebrow">A creative technology studio · Pakistan &amp; worldwide</p>
               <h2 id="brand-heading">Digital experiences, built with purpose.</h2>
             </div>
             <div className="brand-statement__aside">
               <p>
-                Mizvanta Tech brings design and technology together to make useful, thoughtful digital
-                experiences—from the first idea to a website or product ready for the world.
+                Mizvanta Tech builds purposeful digital solutions for brands in Pakistan and markets
+                worldwide, bringing engineering and design together to solve real needs.
               </p>
               <a className="text-link" href="#services">
                 Explore what we do <span aria-hidden="true">↓</span>

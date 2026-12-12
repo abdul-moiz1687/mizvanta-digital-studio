@@ -6,17 +6,25 @@ export const Route = createFileRoute("/")({
   component: MizvantaHomePage,
   head: () => ({
     meta: [
-      { title: "Website Development in Karachi | Mizvanta Tech" },
+      { title: "Web Development & Digital Solutions Agency | Mizvanta Tech" },
       {
         name: "description",
         content:
-          "Mizvanta Tech is a Karachi digital studio for website design and development, e-commerce, custom web applications, WordPress, and SEO.",
+          "Mizvanta Tech designs and develops professional websites, e-commerce platforms and custom web applications for businesses in Pakistan and worldwide.",
       },
-      { property: "og:title", content: "Website Development in Karachi | Mizvanta Tech" },
+      {
+        name: "keywords",
+        content:
+          "Website Development Services, Web Design & Development, E-commerce Development, Custom Web Application Development, WordPress Development, SEO Services, AI Chatbot Development",
+      },
+      {
+        property: "og:title",
+        content: "Web Development & Digital Solutions Agency | Mizvanta Tech",
+      },
       {
         property: "og:description",
         content:
-          "Purposeful websites, e-commerce, and digital products from Mizvanta Tech, a creative technology studio in Karachi, Pakistan.",
+          "Mizvanta Tech designs and develops professional websites, e-commerce platforms and custom web applications for businesses in Pakistan and worldwide.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://mizvanta-digital-studio.lovable.app/" },
@@ -32,12 +40,12 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@graph": [
             {
-              "@type": "Organization",
+              "@type": "ProfessionalService",
               "@id": "https://mizvanta-digital-studio.lovable.app/#organization",
               name: "Mizvanta Tech",
               url: "https://mizvanta-digital-studio.lovable.app/",
               description:
-                "A Karachi creative technology studio building websites, e-commerce experiences, and digital products with purpose.",
+                "A creative technology studio building websites, e-commerce experiences, and digital products for businesses in Pakistan and worldwide.",
               slogan: "Digital experiences, built with purpose.",
               telephone: "+923170315120",
               email: "mizvantatech@gmail.com",
@@ -46,6 +54,7 @@ export const Route = createFileRoute("/")({
                 addressLocality: "Karachi",
                 addressCountry: "PK",
               },
+              areaServed: ["Pakistan", "Worldwide"],
               founder: {
                 "@type": "Person",
                 name: "Abdul Moiz",
