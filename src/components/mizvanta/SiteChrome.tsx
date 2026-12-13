@@ -91,7 +91,7 @@ export function SiteHeader({ isHome }: { isHome: boolean }) {
           <a href={sectionHref("work")}>Work</a>
           <a href="/services">Services</a>
           <a href="/about">About</a>
-          <a href={sectionHref("contact")}>Contact</a>
+          <a href="/contact">Contact</a>
           <a
             className="button button--small button--copper site-nav__project-cta"
             href={projectInquiryHref}
@@ -153,6 +153,7 @@ export function SiteFooter({ isHome }: { isHome: boolean }) {
             <a href={sectionHref("work")}>Selected work</a>
             <a href="/services">Services</a>
             <a href="/about#founder">About Abdul</a>
+            <a href="/contact">Contact</a>
             <a href={sectionHref("faq")}>FAQ</a>
           </div>
           <div>

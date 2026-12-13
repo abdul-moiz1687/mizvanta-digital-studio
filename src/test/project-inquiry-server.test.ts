@@ -9,7 +9,7 @@ const inquiry = {
   projectType: "Website design & development",
   message: "We need a new website for our growing business.",
   website: "",
-};
+} as const;
 
 function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -141,5 +141,18 @@ describe("project inquiry submission", () => {
 
     await expect(submitProjectInquiry(inquiry)).rejects.toThrow("We couldn't save your inquiry.");
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("returns a distinct storage configuration failure without attempting external requests", async () => {
+    vi.stubEnv("SUPABASE_URL", "");
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "");
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(submitProjectInquiry(inquiry)).resolves.toEqual({
+      saved: false,
+      failure: "storage-not-configured",
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

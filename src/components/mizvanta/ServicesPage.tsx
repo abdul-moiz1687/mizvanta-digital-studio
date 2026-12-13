@@ -10,7 +10,7 @@ import {
 import type { Camera, Group, PointLight } from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { projectInquiryHref } from "@/lib/project-inquiry";
+import { projectInquiryHref, projectInquiryHrefFor } from "@/lib/project-inquiry";
 import "./ServicesPage.css";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 
@@ -37,6 +37,7 @@ const services = [
       "Launch-ready foundations",
     ],
     useCase: "For businesses ready to establish or refresh their digital presence.",
+    inquiryType: "Website design & development" as const,
   },
   {
     name: "E-commerce Development",
@@ -51,6 +52,7 @@ const services = [
       "Responsive store build",
     ],
     useCase: "For product businesses moving online or improving an existing store.",
+    inquiryType: "E-commerce" as const,
   },
   {
     name: "Custom Web Applications",
@@ -65,6 +67,7 @@ const services = [
       "Integration-ready architecture",
     ],
     useCase: "For teams that need a tailored portal, dashboard or digital product.",
+    inquiryType: "Web application" as const,
   },
   {
     name: "WordPress Development",
@@ -79,6 +82,7 @@ const services = [
       "Essential performance and security setup",
     ],
     useCase: "For content-led businesses that want practical control after launch.",
+    inquiryType: "WordPress" as const,
   },
   {
     name: "SEO & Search Visibility",
@@ -93,6 +97,7 @@ const services = [
       "Indexing and metadata setup",
     ],
     useCase: "For businesses improving discoverability or preparing a new site for launch.",
+    inquiryType: "SEO" as const,
   },
 ];
 
@@ -373,7 +378,7 @@ export function MizvantaServicesPage() {
                   </div>
                   <a
                     className="service-chapter__link"
-                    href={projectInquiryHref}
+                    href={projectInquiryHrefFor(service.inquiryType)}
                     data-services-reveal-item
                   >
                     Discuss this service <span aria-hidden="true">↗</span>

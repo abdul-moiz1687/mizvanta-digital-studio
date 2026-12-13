@@ -16,9 +16,15 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
-  it("includes the homepage, About page and Services page in the sitemap route inventory", () => {
+  it("includes the homepage, About, Services and Contact pages in the sitemap route inventory", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-    expect(sitemapStaticPaths(router)).toEqual(["/", "/about", "/services"]);
+    expect(sitemapStaticPaths(router)).toEqual(["/", "/about", "/contact", "/services"]);
+  });
+
+  it("matches the dedicated Contact route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/contact").at(-1)?.fullPath).toBe("/contact");
   });
 });

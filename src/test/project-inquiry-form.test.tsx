@@ -77,7 +77,7 @@ describe("ProjectInquiryForm", () => {
     fireEvent.click(screen.getByRole("button", { name: "Send inquiry" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "We couldn't save your inquiry just now.",
+      "We couldn't confirm that your inquiry was saved.",
     );
     expect(screen.getByLabelText("Your name")).toHaveValue("Riley Example");
     expect(screen.getByLabelText("Email address")).toHaveValue("riley@example.com");
@@ -114,5 +114,20 @@ describe("ProjectInquiryForm", () => {
     await waitFor(() =>
       expect(screen.getByRole("heading", { name: "Inquiry received" })).toBeInTheDocument(),
     );
+  });
+
+  it("prefills service context and reports missing storage without showing success", async () => {
+    submitMock.mockResolvedValue({ saved: false, failure: "storage-not-configured" });
+    render(<ProjectInquiryForm initialProjectType="Web application" />);
+
+    expect(screen.getByLabelText("What are you looking to build?")).toHaveValue("Web application");
+    fillInquiryForm();
+    fireEvent.click(screen.getByRole("button", { name: "Send inquiry" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Inquiry storage is not configured yet.",
+    );
+    expect(screen.queryByRole("heading", { name: "Inquiry received" })).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Your name")).toHaveValue("Riley Example");
   });
 });
