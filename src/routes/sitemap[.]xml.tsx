@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { sitemapXML } from "@/lib/sitemap";
+import { getRouter } from "@/router";
+import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
 
 const BASE_URL = "https://mizvanta-digital-studio.lovable.app";
 
@@ -8,7 +9,8 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const xml = sitemapXML(BASE_URL, [{ path: "/" }]);
+        const paths = sitemapStaticPaths(getRouter());
+        const xml = sitemapXML(BASE_URL, paths.map((path) => ({ path })));
         return new Response(xml, {
           headers: {
             "Content-Type": "application/xml; charset=utf-8",
