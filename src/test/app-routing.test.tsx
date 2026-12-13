@@ -16,9 +16,9 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
-  it("includes the homepage and About page in the sitemap route inventory", () => {
+  it("includes the homepage, About page and Services page in the sitemap route inventory", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-    expect(sitemapStaticPaths(router)).toEqual(["/", "/about"]);
+    expect(sitemapStaticPaths(router)).toEqual(["/", "/about", "/services"]);
   });
 });
