@@ -117,6 +117,15 @@ function serviceInquiryHref(serviceName: string) {
   return `mailto:mizvantatech@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+export function setStaticServiceComposition(compositions: Group[], activeService: number) {
+  compositions.forEach((composition, index) => {
+    const isActive = index === activeService;
+    composition.scale.setScalar(isActive ? 1 : 0.001);
+    composition.position.set(0, isActive ? 0 : -0.2, 0);
+    composition.rotation.set(0, 0, 0);
+  });
+}
+
 export function MizvantaServicesPage() {
   const mainRef = useRef<HTMLElement>(null);
   const experienceRef = useRef<HTMLElement>(null);
@@ -250,6 +259,20 @@ export function MizvantaServicesPage() {
       timeline.kill();
     };
   }, [sceneReady]);
+
+  useEffect(() => {
+    const scene = sceneApiRef.current;
+    if (
+      !sceneReady ||
+      !scene ||
+      (window.innerWidth >= 768 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
+      return;
+    }
+
+    setStaticServiceComposition(scene.compositions, activeService);
+    scene.invalidate();
+  }, [activeService, sceneReady]);
 
   useEffect(() => {
     const experience = experienceRef.current;
