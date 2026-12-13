@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projectInquiryHref } from "@/lib/project-inquiry";
+import { ProjectInquiryForm } from "./ProjectInquiryForm";
 import { ExternalLinkList, founderSocials, SiteFooter, SiteHeader } from "./SiteChrome";
 import StudioScrollSection from "./StudioScrollSection";
 
@@ -310,8 +311,8 @@ export function MizvantaHomePage() {
             <details data-home-reveal-item>
               <summary>How do I start a project conversation?</summary>
               <p>
-                Use a Start a Project link to open your email app with a short message template, or
-                message us directly on WhatsApp.
+                Use the inquiry form below to tell us about your project, or message us directly on
+                WhatsApp.
               </p>
             </details>
             <details data-home-reveal-item>
@@ -340,14 +341,21 @@ export function MizvantaHomePage() {
               <h2 id="contact-heading">Let’s make it meaningful.</h2>
               <p>Share what you’re building. We’ll take it from there, one clear step at a time.</p>
             </div>
-            <div className="contact-actions" data-home-reveal-item>
-              <a className="button button--ivory" href={projectInquiryHref}>
-                Start a project <span aria-hidden="true">↗</span>
-              </a>
-              <a className="button button--outline-light" href="https://wa.me/923170315120" target="_blank" rel="noreferrer noopener">
-                WhatsApp <span aria-hidden="true">↗</span>
-              </a>
-              <a className="contact-phone" href="tel:+923170315120">+92 317 0315120</a>
+            <div className="contact-inquiry" data-home-reveal-item>
+              <ProjectInquiryForm />
+              <div className="contact-inquiry__alternatives">
+                <a
+                  className="text-link"
+                  href="https://wa.me/923170315120"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  Prefer WhatsApp? <span aria-hidden="true">↗</span>
+                </a>
+                <a className="contact-phone" href="tel:+923170315120">
+                  +92 317 0315120
+                </a>
+              </div>
             </div>
           </div>
         </section>
