@@ -29,12 +29,12 @@ export function MizvantaAboutPage() {
 
         gsap.fromTo(
           targets,
-          { autoAlpha: 0, y: 20 },
+          { autoAlpha: 0, y: 16 },
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.7,
-            stagger: items.length > 1 ? 0.08 : 0,
+            duration: 0.62,
+            stagger: items.length > 1 ? 0.09 : 0,
             ease: "power2.out",
             scrollTrigger: {
               trigger: section,
@@ -57,7 +57,11 @@ export function MizvantaAboutPage() {
       <SiteHeader isHome={false} />
 
       <main id="main-content" ref={mainRef}>
-        <section className="about-hero" aria-labelledby="about-heading">
+        <section
+          className="about-hero"
+          aria-labelledby="about-heading"
+          data-about-reveal
+        >
           <div className="section-frame about-hero__inner">
             <div className="about-hero__copy">
               <p className="eyebrow" data-about-reveal-item>
