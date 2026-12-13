@@ -1857,6 +1857,7 @@
   align-items: center;
   gap: 22px;
   border-bottom: 1px solid rgb(16 26 24 / 22%);
+  transition: background-color 220ms ease;
 }
 
 .about-services__list li > span:first-child {
@@ -1870,21 +1871,36 @@
   font-size: clamp(20px, 2.6vw, 32px);
   font-weight: 500;
   letter-spacing: -0.04em;
-  transition: transform 220ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .about-services__arrow {
   color: #9a6c50;
   font-size: 19px;
-  transition: transform 220ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.about-services__list li:hover h3 {
-  transform: translateX(8px);
-}
+@media (hover: hover) {
+  .about-services__list li:hover {
+    background: rgb(16 26 24 / 3%);
+  }
 
-.about-services__list li:hover .about-services__arrow {
-  transform: translate(3px, -3px);
+  .about-services__list li:hover h3 {
+    transform: translateX(5px);
+  }
+
+  .about-services__list li:hover .about-services__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .about-founder__portrait:hover img {
+    transform: translate(-3px, -3px);
+    filter: saturate(1);
+  }
+
+  .about-founder__portrait:hover::before {
+    transform: translate(3px, 3px);
+  }
 }
 
 .about-founder {
@@ -1913,6 +1929,7 @@
   left: 28px;
   border: 1px solid rgb(183 124 90 / 62%);
   content: "";
+  transition: transform 320ms ease;
 }
 
 .about-founder__portrait img {
@@ -1926,11 +1943,6 @@
   object-position: center 32%;
   filter: saturate(0.82);
   transition: filter 320ms ease, transform 320ms ease;
-}
-
-.about-founder__portrait:hover img {
-  transform: translate(-3px, -3px);
-  filter: saturate(1);
 }
 
 .about-founder__portrait figcaption {
@@ -2064,11 +2076,25 @@
 
 .about-cta .button--ivory {
   background: var(--mz-forest);
-  color: var(--mz-ivory);
+  color: var(--mz-ivory) !important;
 }
 
 .about-cta .button--ivory:hover {
   background: #263a31;
+}
+
+.about-cta .button--ivory:focus-visible {
+  outline: 2px solid var(--mz-forest);
+  outline-offset: 4px;
+}
+
+.mizvanta-site.about-page .about-cta .button--ivory:hover,
+.mizvanta-site.about-page .about-cta .button--ivory:focus-visible {
+  box-shadow: 0 0 0 1px rgb(16 26 24 / 24%), 0 8px 22px rgb(16 26 24 / 18%);
+}
+
+.about-cta .button--ivory:active {
+  background: #101a18;
 }
 
 .about-cta__index {
@@ -2109,17 +2135,18 @@
   }
 
   .about-founder__inner {
-    gap: 54px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: clamp(34px, 5vw, 48px);
   }
 
   .about-founder__portrait img {
-    min-height: 460px;
+    min-height: clamp(360px, 52vw, 430px);
   }
 }
 
 @media (max-width: 640px) {
   .about-hero__inner {
-    min-height: 680px;
+    min-height: min(660px, calc(100svh - 65px));
     grid-template-columns: 1fr;
     align-content: center;
     padding-block: 72px 92px;
@@ -2243,12 +2270,26 @@
   }
 
   .about-cta {
-    padding-block: 72px;
+    padding-block: 64px;
   }
 
   .about-cta__index {
     right: -10px;
     bottom: -0.35em;
     font-size: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero__scroll:hover span:last-child,
+  .about-services__list li:hover h3,
+  .about-services__list li:hover .about-services__arrow,
+  .about-founder__portrait:hover img,
+  .about-founder__portrait:hover::before {
+    transform: none;
+  }
+
+  .about-founder__portrait:hover img {
+    filter: saturate(0.82);
   }
 }
