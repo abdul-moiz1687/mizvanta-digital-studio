@@ -6,29 +6,36 @@ export const Route = createFileRoute("/")({
   component: MizvantaHomePage,
   head: () => ({
     meta: [
-      { title: "Web Development & Digital Solutions Agency | Mizvanta Tech" },
+      { title: "Mizvanta Tech | Websites, E-commerce, Apps & SEO" },
       {
         name: "description",
         content:
-          "Mizvanta Tech designs and develops professional websites, e-commerce platforms and custom web applications for businesses in Pakistan and worldwide.",
+          "Mizvanta Tech delivers website design and development, e-commerce solutions, custom web applications, WordPress development and SEO services for businesses in Pakistan and worldwide.",
       },
       {
         name: "keywords",
         content:
-          "Website Development Services, Web Design & Development, E-commerce Development, Custom Web Application Development, WordPress Development, SEO Services, AI Chatbot Development",
+          "Website Design & Development, E-commerce Development, Custom Web Applications, WordPress Development, SEO & Search Visibility",
       },
       {
         property: "og:title",
-        content: "Web Development & Digital Solutions Agency | Mizvanta Tech",
+        content: "Mizvanta Tech | Websites, E-commerce, Apps & SEO",
       },
       {
         property: "og:description",
         content:
-          "Mizvanta Tech designs and develops professional websites, e-commerce platforms and custom web applications for businesses in Pakistan and worldwide.",
+          "Mizvanta Tech delivers website design and development, e-commerce solutions, custom web applications, WordPress development and SEO services for businesses in Pakistan and worldwide.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://mizvanta-digital-studio.lovable.app/" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Mizvanta Tech | Websites, E-commerce, Apps & SEO" },
+      {
+        name: "twitter:description",
+        content:
+          "Mizvanta Tech delivers website design and development, e-commerce solutions, custom web applications, WordPress development and SEO services for businesses in Pakistan and worldwide.",
+      },
+      { name: "twitter:url", content: "https://mizvanta-digital-studio.lovable.app/" },
     ],
     links: [
       { rel: "canonical", href: "https://mizvanta-digital-studio.lovable.app/" },
