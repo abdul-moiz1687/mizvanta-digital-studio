@@ -2,13 +2,14 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import gsap from "gsap";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { submitProjectInquiryAction } from "@/lib/project-inquiry-action";
+import { projectInquiryTypes, type ProjectInquiryType } from "@/lib/project-inquiry-schema";
 
 gsap.registerPlugin(MotionPathPlugin);
 
 type FormValues = {
   name: string;
   email: string;
-  projectType: string;
+  projectType: ProjectInquiryType | "";
   message: string;
   website: string;
 };
@@ -21,8 +22,15 @@ const initialValues: FormValues = {
   website: "",
 };
 
-export function ProjectInquiryForm() {
-  const [values, setValues] = useState(initialValues);
+export function ProjectInquiryForm({
+  initialProjectType,
+}: {
+  initialProjectType?: ProjectInquiryType;
+}) {
+  const [values, setValues] = useState<FormValues>(() => ({
+    ...initialValues,
+    projectType: initialProjectType ?? "",
+  }));
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [notificationDelayed, setNotificationDelayed] = useState(false);
@@ -41,8 +49,13 @@ export function ProjectInquiryForm() {
     [],
   );
 
-  function updateValue(field: keyof FormValues, value: string) {
+  function updateValue(field: "name" | "email" | "message" | "website", value: string) {
     setValues((current) => ({ ...current, [field]: value }));
+  }
+
+  function updateProjectType(value: string) {
+    const projectType = projectInquiryTypes.find((option) => option === value);
+    if (projectType) setValues((current) => ({ ...current, projectType }));
   }
 
   function playSuccessAnimation() {
@@ -88,6 +101,11 @@ export function ProjectInquiryForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status !== "idle") return;
+    const projectType = values.projectType;
+    if (!projectType) {
+      setErrorMessage("Please choose a project type before sending your inquiry.");
+      return;
+    }
 
     setStatus("sending");
     setErrorMessage("");
@@ -95,15 +113,21 @@ export function ProjectInquiryForm() {
 
     try {
       const result = await submitProjectInquiryAction({
-        data: { ...values, submissionId: submissionId.current },
+        data: { ...values, projectType, submissionId: submissionId.current },
       });
-      if (!result.saved) throw new Error("Your inquiry could not be confirmed as saved.");
+      if (!result.saved) {
+        setErrorMessage(
+          "Inquiry storage is not configured yet. Please email mizvantatech@gmail.com or contact us on WhatsApp instead.",
+        );
+        setStatus("idle");
+        return;
+      }
       setNotificationDelayed(!result.notificationSent);
       playSuccessAnimation();
     } catch (error) {
       console.error("Project inquiry submission failed.", error);
       setErrorMessage(
-        "We couldn't save your inquiry just now. Your details are still here—please try again.",
+        "We couldn't confirm that your inquiry was saved. Your details are still here—please try again.",
       );
       setStatus("idle");
     }
@@ -170,7 +194,7 @@ export function ProjectInquiryForm() {
               <span>What are you looking to build?</span>
               <select
                 name="projectType"
-                onChange={(event) => updateValue("projectType", event.target.value)}
+                onChange={(event) => updateProjectType(event.target.value)}
                 disabled={status === "sending"}
                 required
                 value={values.projectType}
@@ -178,12 +202,9 @@ export function ProjectInquiryForm() {
                 <option disabled value="">
                   Choose a project type
                 </option>
-                <option>Website design &amp; development</option>
-                <option>E-commerce</option>
-                <option>Web application</option>
-                <option>WordPress</option>
-                <option>SEO</option>
-                <option>Something else</option>
+                {projectInquiryTypes.map((projectType) => (
+                  <option key={projectType}>{projectType}</option>
+                ))}
               </select>
             </label>
 

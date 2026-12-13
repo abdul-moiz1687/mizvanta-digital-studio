@@ -9,30 +9,35 @@ type InquiryRow = {
   message: string;
 };
 
-type ProjectInquiryResult = {
-  saved: true;
-  notificationSent: boolean;
+export type ProjectInquiryResult =
+  { saved: true; notificationSent: boolean } | { saved: false; failure: "storage-not-configured" };
+
+type ServerConfig = {
+  supabaseUrl: string;
+  supabaseKey: string;
+  resendApiKey: string | undefined;
+  resendFromEmail: string | undefined;
 };
 
 const inquiryTable = "project_inquiries";
 const notificationStatuses = new Set(["pending", "sending", "sent", "failed"]);
 
-function getServerConfig() {
+function getServerConfig(): ServerConfig | undefined {
   const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, RESEND_FROM_EMAIL } =
     process.env;
 
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-    throw new Error("Inquiry storage is not configured.");
+    return undefined;
   }
 
   let supabaseUrl: URL;
   try {
     supabaseUrl = new URL(SUPABASE_URL);
   } catch {
-    throw new Error("Inquiry storage is not configured.");
+    return undefined;
   }
   if (supabaseUrl.protocol !== "https:" && supabaseUrl.hostname !== "localhost") {
-    throw new Error("Inquiry storage is not configured.");
+    return undefined;
   }
 
   return {
@@ -51,7 +56,7 @@ function supabaseHeaders(key: string) {
   };
 }
 
-function isInquiryRow(value: unknown): value is InquiryRow {
+function isInquiryRow(value: unknown, expectedSubmissionId?: string): value is InquiryRow {
   if (value === null || typeof value !== "object") return false;
   const row = value as Record<string, unknown>;
   return (
@@ -61,7 +66,8 @@ function isInquiryRow(value: unknown): value is InquiryRow {
     typeof row["name"] === "string" &&
     typeof row["email"] === "string" &&
     typeof row["project_type"] === "string" &&
-    typeof row["message"] === "string"
+    typeof row["message"] === "string" &&
+    (expectedSubmissionId === undefined || row["submission_id"] === expectedSubmissionId)
   );
 }
 
@@ -82,7 +88,7 @@ async function findInquiry(
   if (!response.ok) throw new Error("Inquiry storage could not confirm the submission.");
 
   const rows: unknown = await response.json();
-  if (!Array.isArray(rows) || !isInquiryRow(rows[0])) {
+  if (!Array.isArray(rows) || !isInquiryRow(rows[0], submissionId)) {
     throw new Error("Inquiry storage could not confirm the submission.");
   }
   return rows[0];
@@ -138,7 +144,9 @@ async function sendInquiryNotification(
 export async function submitProjectInquiry(
   inquiry: ProjectInquiryInput,
 ): Promise<ProjectInquiryResult> {
-  const { supabaseUrl, supabaseKey, resendApiKey, resendFromEmail } = getServerConfig();
+  const config = getServerConfig();
+  if (!config) return { saved: false, failure: "storage-not-configured" };
+  const { supabaseUrl, supabaseKey, resendApiKey, resendFromEmail } = config;
   const tableUrl = new URL(`/rest/v1/${inquiryTable}`, supabaseUrl);
   tableUrl.searchParams.set("on_conflict", "submission_id");
 
@@ -162,7 +170,7 @@ export async function submitProjectInquiry(
 
   const inserted: unknown = await insertResponse.json();
   let row: InquiryRow;
-  if (Array.isArray(inserted) && isInquiryRow(inserted[0])) {
+  if (Array.isArray(inserted) && isInquiryRow(inserted[0], inquiry.submissionId)) {
     row = inserted[0];
   } else {
     row = await findInquiry(supabaseUrl, supabaseKey, inquiry.submissionId);
