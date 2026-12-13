@@ -10,6 +10,7 @@ import {
 import type { Camera, Group, PointLight } from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { projectInquiryHref } from "@/lib/project-inquiry";
 import "./ServicesPage.css";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 
@@ -36,7 +37,6 @@ const services = [
       "Launch-ready foundations",
     ],
     useCase: "For businesses ready to establish or refresh their digital presence.",
-    inquiry: "Website Design & Development",
   },
   {
     name: "E-commerce Development",
@@ -51,7 +51,6 @@ const services = [
       "Responsive store build",
     ],
     useCase: "For product businesses moving online or improving an existing store.",
-    inquiry: "E-commerce Development",
   },
   {
     name: "Custom Web Applications",
@@ -66,7 +65,6 @@ const services = [
       "Integration-ready architecture",
     ],
     useCase: "For teams that need a tailored portal, dashboard or digital product.",
-    inquiry: "Custom Web Applications",
   },
   {
     name: "WordPress Development",
@@ -81,7 +79,6 @@ const services = [
       "Essential performance and security setup",
     ],
     useCase: "For content-led businesses that want practical control after launch.",
-    inquiry: "WordPress Development",
   },
   {
     name: "SEO & Search Visibility",
@@ -96,26 +93,8 @@ const services = [
       "Indexing and metadata setup",
     ],
     useCase: "For businesses improving discoverability or preparing a new site for launch.",
-    inquiry: "SEO & Search Visibility",
   },
 ];
-
-function serviceInquiryHref(serviceName: string) {
-  const subject = `Project Inquiry - ${serviceName} | Mizvanta Tech`;
-  const body = [
-    "Hi Mizvanta Tech,",
-    "",
-    `I'd like to discuss ${serviceName}.`,
-    "",
-    "Project overview:",
-    "Timeline (if known):",
-    "Best way to reach me:",
-    "",
-    "Thank you.",
-  ].join("\n");
-
-  return `mailto:mizvantatech@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
 
 export function setStaticServiceComposition(compositions: Group[], activeService: number) {
   compositions.forEach((composition, index) => {
@@ -394,7 +373,7 @@ export function MizvantaServicesPage() {
                   </div>
                   <a
                     className="service-chapter__link"
-                    href={serviceInquiryHref(service.inquiry)}
+                    href={projectInquiryHref}
                     data-services-reveal-item
                   >
                     Discuss this service <span aria-hidden="true">↗</span>
@@ -485,11 +464,7 @@ export function MizvantaServicesPage() {
               Tell us what you are working toward. We will help you find a thoughtful way to build
               it.
             </p>
-            <a
-              className="button button--ivory"
-              href={serviceInquiryHref("a digital project")}
-              data-services-reveal-item
-            >
+            <a className="button button--ivory" href={projectInquiryHref} data-services-reveal-item>
               Start a project <span aria-hidden="true">↗</span>
             </a>
             <span className="services-cta__index" aria-hidden="true">
