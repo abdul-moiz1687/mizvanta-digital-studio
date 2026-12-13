@@ -89,7 +89,7 @@ export function SiteHeader({ isHome }: { isHome: boolean }) {
           onClick={() => setIsMobileMenuOpen(false)}
         >
           <a href={sectionHref("work")}>Work</a>
-          <a href={sectionHref("services")}>Services</a>
+          <a href="/services">Services</a>
           <a href="/about">About</a>
           <a href={sectionHref("contact")}>Contact</a>
           <a
@@ -151,7 +151,7 @@ export function SiteFooter({ isHome }: { isHome: boolean }) {
           <div>
             <p className="eyebrow">Explore</p>
             <a href={sectionHref("work")}>Selected work</a>
-            <a href={sectionHref("services")}>Services</a>
+            <a href="/services">Services</a>
             <a href="/about#founder">About Abdul</a>
             <a href={sectionHref("faq")}>FAQ</a>
           </div>
