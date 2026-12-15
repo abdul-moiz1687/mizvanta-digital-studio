@@ -68,12 +68,16 @@ export function SiteHeader({ isHome }: { isHome: boolean }) {
       <div className="site-header__inner">
         <a className="brand-lockup" href="/" aria-label="Mizvanta Tech home">
           <img
-            src="/brand/logo.png"
-            alt="Mizvanta Tech"
-            className="brand-logo"
-            width="200"
-            height="60"
+            src="/favicon.png"
+            alt=""
+            className="brand-lockup__logo"
+            width="44"
+            height="44"
           />
+          <span className="brand-lockup__text">
+            <strong>MIZVANTA TECH</strong>
+            <span>Digital Studio</span>
+          </span>
         </a>
 
         <nav
@@ -126,13 +130,19 @@ export function SiteFooter({ isHome }: { isHome: boolean }) {
     <footer className="site-footer">
       <div className="section-frame site-footer__top">
         <div className="site-footer__brand">
-          <img
-            src="/brand/logo.png"
-            alt="Mizvanta Tech"
-            className="brand-logo"
-            width="200"
-            height="60"
-          />
+          <a className="brand-lockup" href="/">
+            <img
+              src="/favicon.png"
+              alt=""
+              className="brand-lockup__logo"
+              width="48"
+              height="48"
+            />
+            <span className="brand-lockup__text">
+              <strong>MIZVANTA TECH</strong>
+              <span>Digital Studio</span>
+            </span>
+          </a>
           <div>
             <p>Digital experiences, built with purpose.</p>
             <p>Karachi, Pakistan</p>
