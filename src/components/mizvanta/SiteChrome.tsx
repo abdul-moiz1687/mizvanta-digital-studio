@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
-import mizvantaLogo from "@/assets/mizvanta-tech-logo.png.asset.json";
 import { projectInquiryHref } from "@/lib/project-inquiry";
 
 type SocialLink = { label: string; href: string; icon: LucideIcon };
@@ -69,17 +68,12 @@ export function SiteHeader({ isHome }: { isHome: boolean }) {
       <div className="site-header__inner">
         <a className="brand-lockup" href="/" aria-label="Mizvanta Tech home">
           <img
-            src={mizvantaLogo.url}
-            alt="Mizvanta Tech logo"
-            width="56"
-            height="56"
-            fetchPriority="high"
-            decoding="async"
+            src="/brand/logo.png"
+            alt="Mizvanta Tech"
+            className="brand-logo"
+            width="200"
+            height="60"
           />
-          <span className="brand-lockup__text">
-            <strong>MIZVANTA TECH</strong>
-            <span>Digital Studio</span>
-          </span>
         </a>
 
         <nav
@@ -133,15 +127,13 @@ export function SiteFooter({ isHome }: { isHome: boolean }) {
       <div className="section-frame site-footer__top">
         <div className="site-footer__brand">
           <img
-            src={mizvantaLogo.url}
-            alt="Mizvanta Tech logo"
-            width="76"
-            height="76"
-            loading="lazy"
-            decoding="async"
+            src="/brand/logo.png"
+            alt="Mizvanta Tech"
+            className="brand-logo"
+            width="200"
+            height="60"
           />
           <div>
-            <strong>MIZVANTA TECH</strong>
             <p>Digital experiences, built with purpose.</p>
             <p>Karachi, Pakistan</p>
           </div>
