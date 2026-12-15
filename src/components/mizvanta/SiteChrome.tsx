@@ -71,8 +71,8 @@ export function SiteHeader({ isHome }: { isHome: boolean }) {
             src="/brand/logo.png"
             alt="Mizvanta Tech"
             className="brand-lockup__logo"
-            width="112"
-            height="112"
+            width="48"
+            height="48"
           />
         </a>
 
@@ -131,8 +131,8 @@ export function SiteFooter({ isHome }: { isHome: boolean }) {
               src="/brand/logo.png"
               alt="Mizvanta Tech"
               className="brand-lockup__logo"
-              width="144"
-              height="144"
+              width="64"
+              height="64"
             />
           </a>
           <div>
