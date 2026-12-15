@@ -69,11 +69,15 @@ export function SiteHeader({ isHome }: { isHome: boolean }) {
         <a className="brand-lockup" href="/" aria-label="Mizvanta Tech home">
           <img
             src="/brand/logo.png"
-            alt="Mizvanta Tech"
+            alt=""
             className="brand-lockup__logo"
-            width="48"
-            height="48"
+            width="44"
+            height="44"
           />
+          <span className="brand-lockup__text">
+            <strong>MIZVANTA TECH</strong>
+            <span>Digital Studio</span>
+          </span>
         </a>
 
         <nav
@@ -126,14 +130,18 @@ export function SiteFooter({ isHome }: { isHome: boolean }) {
     <footer className="site-footer">
       <div className="section-frame site-footer__top">
         <div className="site-footer__brand">
-          <a className="brand-lockup" href="/">
+          <a className="brand-lockup" href="/" aria-label="Mizvanta Tech home">
             <img
               src="/brand/logo.png"
-              alt="Mizvanta Tech"
+              alt=""
               className="brand-lockup__logo"
-              width="64"
-              height="64"
+              width="48"
+              height="48"
             />
+            <span className="brand-lockup__text">
+              <strong>MIZVANTA TECH</strong>
+              <span>Digital Studio</span>
+            </span>
           </a>
           <div>
             <p>Digital experiences, built with purpose.</p>
