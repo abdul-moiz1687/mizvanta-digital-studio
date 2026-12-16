@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Digital experiences, built with purpose. A creative technology studio in Karachi.",
       },
       { name: "author", content: "Mizvanta Tech" },
-      { property: "og:title", content: "Mizvanta Tech" },
+      { property: "og:title", content: "kR3i06R4-X3UCoa" },
       {
         property: "og:description",
         content:
