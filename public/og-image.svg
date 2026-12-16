@@ -1,0 +1,35 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background with Deep Forest #101A18 and subtle ambient glow -->
+  <rect width="1200" height="630" fill="#101A18"/>
+  <circle cx="200" cy="100" r="350" fill="#B77C5A" fill-opacity="0.08" filter="blur(80px)"/>
+  <circle cx="1000" cy="550" r="300" fill="#B77C5A" fill-opacity="0.06" filter="blur(80px)"/>
+
+  <!-- Decorative Border Lines in Muted Copper #B77C5A -->
+  <rect x="36" y="36" width="1128" height="558" stroke="#B77C5A" stroke-opacity="0.2" stroke-width="1"/>
+  
+  <!-- Content Layout: Left side Logo, Right side typography -->
+  <!-- Logo container card -->
+  <rect x="90" y="115" width="400" height="400" rx="24" fill="#0A1210" stroke="#B77C5A" stroke-opacity="0.3" stroke-width="1.5"/>
+  
+  <!-- We embed the exact brand logo SVG or reference -->
+  <image href="./logo.png" x="140" y="165" width="300" height="300"/>
+
+  <!-- Typography Area -->
+  <g transform="translate(540, 185)">
+    <!-- Category / Eyebrow -->
+    <text x="0" y="0" fill="#B77C5A" font-family="'Space Grotesk', 'DM Sans', sans-serif" font-size="20" font-weight="600" letter-spacing="4">MIZVANTA TECH</text>
+    
+    <!-- Headline -->
+    <text x="0" y="65" fill="#F2F0E8" font-family="'Space Grotesk', 'DM Sans', sans-serif" font-size="44" font-weight="700" letter-spacing="-0.5">Digital experiences,</text>
+    <text x="0" y="120" fill="#F2F0E8" font-family="'Space Grotesk', 'DM Sans', sans-serif" font-size="44" font-weight="700" letter-spacing="-0.5">built with purpose.</text>
+    
+    <!-- Description -->
+    <text x="0" y="180" fill="#9CA3AF" font-family="'DM Sans', sans-serif" font-size="20" font-weight="400">Websites, E-commerce, Custom Apps &amp; SEO</text>
+    
+    <!-- Domain URL badge -->
+    <g transform="translate(0, 230)">
+      <rect x="0" y="0" width="280" height="44" rx="22" fill="#1A2824" stroke="#B77C5A" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="140" y="28" fill="#F2F0E8" font-family="'Space Grotesk', sans-serif" font-size="16" font-weight="500" text-anchor="middle" letter-spacing="1">mizvanta-tech.vercel.app</text>
+    </g>
+  </g>
+</svg>

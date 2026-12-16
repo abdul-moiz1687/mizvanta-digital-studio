@@ -1,16 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MizvantaHomePage } from "@/components/mizvanta/HomePage";
+import { absoluteUrl, ORGANIZATION_ID, SITE_URL, WEBSITE_ID } from "@/lib/seo";
+
+const HOME_URL = absoluteUrl("/");
+const HOME_TITLE = "Mizvanta Tech | Websites, E-commerce, Apps & SEO";
+const HOME_DESCRIPTION =
+  "Mizvanta Tech delivers website design and development, e-commerce solutions, custom web applications, WordPress development and SEO services for businesses in Pakistan and worldwide.";
+const HOME_IMAGE = absoluteUrl("/og-image.png");
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   component: MizvantaHomePage,
   head: () => ({
     meta: [
-      { title: "Mizvanta Tech | Websites, E-commerce, Apps & SEO" },
+      { title: HOME_TITLE },
       {
         name: "description",
-        content:
-          "Mizvanta Tech delivers website design and development, e-commerce solutions, custom web applications, WordPress development and SEO services for businesses in Pakistan and worldwide.",
+        content: HOME_DESCRIPTION,
       },
       {
         name: "keywords",
@@ -19,27 +25,30 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "Mizvanta Tech | Websites, E-commerce, Apps & SEO",
+        content: HOME_TITLE,
       },
       {
         property: "og:description",
-        content:
-          "Mizvanta Tech delivers website design and development, e-commerce solutions, custom web applications, WordPress development and SEO services for businesses in Pakistan and worldwide.",
+        content: HOME_DESCRIPTION,
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://mizvanta-digital-studio.lovable.app/" },
+      { property: "og:url", content: HOME_URL },
+      { property: "og:image", content: HOME_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Mizvanta Tech - Digital experiences, built with purpose." },
+      { property: "og:site_name", content: "Mizvanta Tech" },
+      { property: "og:locale", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Mizvanta Tech | Websites, E-commerce, Apps & SEO" },
+      { name: "twitter:title", content: HOME_TITLE },
       {
         name: "twitter:description",
-        content:
-          "Mizvanta Tech delivers website design and development, e-commerce solutions, custom web applications, WordPress development and SEO services for businesses in Pakistan and worldwide.",
+        content: HOME_DESCRIPTION,
       },
-      { name: "twitter:url", content: "https://mizvanta-digital-studio.lovable.app/" },
+      { name: "twitter:url", content: HOME_URL },
+      { name: "twitter:image", content: HOME_IMAGE },
     ],
-    links: [
-      { rel: "canonical", href: "https://mizvanta-digital-studio.lovable.app/" },
-    ],
+    links: [{ rel: "canonical", href: HOME_URL }],
     scripts: [
       {
         type: "application/ld+json",
@@ -48,9 +57,9 @@ export const Route = createFileRoute("/")({
           "@graph": [
             {
               "@type": "ProfessionalService",
-              "@id": "https://mizvanta-digital-studio.lovable.app/#organization",
+              "@id": ORGANIZATION_ID,
               name: "Mizvanta Tech",
-              url: "https://mizvanta-digital-studio.lovable.app/",
+              url: `${SITE_URL}/`,
               description:
                 "A creative technology studio building websites, e-commerce experiences, and digital products for businesses in Pakistan and worldwide.",
               slogan: "Digital experiences, built with purpose.",
@@ -79,6 +88,12 @@ export const Route = createFileRoute("/")({
                 "https://www.facebook.com/profile.php?id=61596916565410",
                 "https://x.com/mizvanta_tech",
               ],
+              logo: {
+                "@type": "ImageObject",
+                url: absoluteUrl("/brand/logo.png"),
+                width: "512",
+                height: "512",
+              },
               hasOfferCatalog: {
                 "@type": "OfferCatalog",
                 name: "Digital studio services",
@@ -93,11 +108,11 @@ export const Route = createFileRoute("/")({
             },
             {
               "@type": "WebSite",
-              "@id": "https://mizvanta-digital-studio.lovable.app/#website",
+              "@id": WEBSITE_ID,
               name: "Mizvanta Tech",
-              url: "https://mizvanta-digital-studio.lovable.app/",
+              url: `${SITE_URL}/`,
               publisher: {
-                "@id": "https://mizvanta-digital-studio.lovable.app/#organization",
+                "@id": ORGANIZATION_ID,
               },
             },
           ],

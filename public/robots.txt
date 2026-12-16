@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://mizvanta-digital-studio.lovable.app/sitemap.xml
+Sitemap: https://mizvanta-tech.vercel.app/sitemap.xml

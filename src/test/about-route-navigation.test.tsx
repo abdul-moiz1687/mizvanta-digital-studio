@@ -16,7 +16,7 @@ describe("About route and navigation", () => {
     expect(matches.at(-1)?.fullPath).toBe("/services");
   });
 
-  it("matches /about and links homepage sections from the shared navigation", () => {
+  it("matches /about and keeps the shared navigation consistent", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     const matches = router.matchRoutes("/about");
 
@@ -26,7 +26,7 @@ describe("About route and navigation", () => {
     render(<SiteHeader isHome={false} />);
     const navigation = within(screen.getByRole("navigation", { name: "Main navigation" }));
 
-    expect(navigation.getByRole("link", { name: "Work" })).toHaveAttribute("href", "/#work");
+    expect(navigation.getByRole("link", { name: "Work" })).toHaveAttribute("href", "/work");
     expect(navigation.getByRole("link", { name: "Services" })).toHaveAttribute("href", "/services");
     expect(navigation.getByRole("link", { name: "About" })).toHaveAttribute("href", "/about");
     expect(navigation.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");

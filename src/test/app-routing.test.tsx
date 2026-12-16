@@ -16,10 +16,10 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
-  it("includes the homepage, About, Services and Contact pages in the sitemap route inventory", () => {
+  it("includes the homepage, Work, About, Services and Contact pages in the sitemap route inventory", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-    expect(sitemapStaticPaths(router)).toEqual(["/", "/about", "/contact", "/services"]);
+    expect(sitemapStaticPaths(router)).toEqual(["/", "/about", "/contact", "/services", "/work"]);
   });
 
   it("matches the dedicated Contact route", () => {

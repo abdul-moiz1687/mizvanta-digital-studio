@@ -75,23 +75,31 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   staticData: { sitemap: false },
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Mizvanta Tech" },
       {
         name: "description",
-        content: "Digital experiences, built with purpose. A creative technology studio in Karachi.",
+        content:
+          "Digital experiences, built with purpose. A creative technology studio in Karachi.",
       },
       { name: "author", content: "Mizvanta Tech" },
       { property: "og:title", content: "Mizvanta Tech" },
       {
         property: "og:description",
-        content: "Digital experiences, built with purpose. A creative technology studio in Karachi.",
+        content:
+          "Digital experiences, built with purpose. A creative technology studio in Karachi.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      // Keep not-found and error responses out of the search index.
+      ...(matches.some(
+        (match) => match.status === "notFound" || match.status === "error" || match._notFound,
+      )
+        ? [{ name: "robots", content: "noindex" }]
+        : []),
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -109,6 +117,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { rel: "icon", href: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
+      { name: "theme-color", content: "#101A18" },
     ],
   }),
   shellComponent: RootShell,

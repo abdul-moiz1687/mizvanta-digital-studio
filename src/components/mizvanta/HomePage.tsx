@@ -36,31 +36,36 @@ const services = [
 const projects = [
   {
     name: "Firebite",
-    image: "/projects/firebite.png",
+    image: "/projects/firebite.webp",
+    imagePng: "/projects/firebite.png",
     type: "Full-Stack Restaurant Ordering",
     stack: ["Next.js 14", "Tailwind CSS", "Upstash Redis", "Gemini AI"],
   },
   {
     name: "Shop.Co",
-    image: "/projects/shop-co.png",
+    image: "/projects/shop-co.webp",
+    imagePng: "/projects/shop-co.png",
     type: "Full-Stack E-Commerce Platform",
     stack: ["React", "Node.js", "Express", "MongoDB", "Tailwind"],
   },
   {
     name: "Applio",
-    image: "/projects/applio.png",
+    image: "/projects/applio.webp",
+    imagePng: "/projects/applio.png",
     type: "Appliance Lifecycle & QR SaaS",
     stack: ["Next.js", "TypeScript", "Cloudinary", "Tailwind"],
   },
   {
     name: "TimeNest",
-    image: "/projects/timenest.png",
+    image: "/projects/timenest.webp",
+    imagePng: "/projects/timenest.png",
     type: "3D Interactive Clock Store",
     stack: ["React", "Three.js", "Tailwind CSS"],
   },
   {
     name: "VOIDØ",
-    image: "/projects/voido.png",
+    image: "/projects/voido.webp",
+    imagePng: "/projects/voido.png",
     type: "Luxury Streetwear Experience",
     stack: ["React", "Tailwind CSS", "Firebase"],
   },
@@ -161,15 +166,24 @@ export function MizvantaHomePage() {
           </div>
 
           <div className="project-grid">
-            {projects.map((project) => (
+            {projects.map((project, index) => (
               <article className="project-card" key={project.name} data-home-reveal-item>
-                <img
-                  src={project.image}
-                  alt={project.name}
-                  className="w-full h-auto rounded-lg object-cover"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <div className="project-card__media">
+                  <picture>
+                    <source srcSet={project.image} type="image/webp" />
+                    <img src={project.imagePng} alt={project.name} width="600" height="400" loading="lazy" decoding="async" />
+                  </picture>
+                  <span className="project-card__shade" aria-hidden="true" />
+                  <span className="project-card__topline">
+                    <span className="project-card__index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="project-card__badge">
+                      <i aria-hidden="true" />
+                      Live
+                    </span>
+                  </span>
+                </div>
                 <div className="project-card__copy">
                   <div>
                     <p className="eyebrow">{project.type}</p>
@@ -252,13 +266,18 @@ export function MizvantaHomePage() {
         >
           <div className="section-frame founder-section__inner">
             <div className="founder-photo-wrap" data-home-reveal-item>
-              <img
-                src="/founder/abdul-moiz.png"
-                alt="Abdul Moiz - Founder & CEO"
-                className="w-full h-full object-cover rounded-2xl"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source srcSet="/founder/abdul-moiz.webp" type="image/webp" />
+                <img
+                  src="/founder/abdul-moiz.png"
+                  alt="Abdul Moiz - Founder & CEO"
+                  className="w-full h-full object-cover rounded-2xl"
+                  width="600"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <p className="founder-photo-caption">Abdul Moiz · Karachi, Pakistan</p>
             </div>
 

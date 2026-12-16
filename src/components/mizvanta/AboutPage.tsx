@@ -146,12 +146,17 @@ export function MizvantaAboutPage() {
         >
           <div className="section-frame about-founder__inner">
             <figure className="about-founder__portrait" data-about-reveal-item>
-              <img
-                src="/founder/abdul-moiz.png"
-                alt="Abdul Moiz, Founder & CEO of Mizvanta Tech"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source srcSet="/founder/abdul-moiz.webp" type="image/webp" />
+                <img
+                  src="/founder/abdul-moiz.png"
+                  alt="Abdul Moiz, Founder & CEO of Mizvanta Tech"
+                  width="600"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <figcaption>
                 <span>Abdul Moiz</span>
                 <span>Founder &amp; CEO · Karachi</span>

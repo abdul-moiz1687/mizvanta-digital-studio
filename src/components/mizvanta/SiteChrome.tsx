@@ -86,7 +86,7 @@ export function SiteHeader({ isHome }: { isHome: boolean }) {
           aria-label="Main navigation"
           onClick={() => setIsMobileMenuOpen(false)}
         >
-          <a href={sectionHref("work")}>Work</a>
+          <a href="/work">Work</a>
           <a href="/services">Services</a>
           <a href="/about">About</a>
           <a href="/contact">Contact</a>
@@ -152,7 +152,7 @@ export function SiteFooter({ isHome }: { isHome: boolean }) {
         <div className="site-footer__links">
           <div>
             <p className="eyebrow">Explore</p>
-            <a href={sectionHref("work")}>Selected work</a>
+            <a href="/work">Selected work</a>
             <a href="/services">Services</a>
             <a href="/about#founder">About Abdul</a>
             <a href="/contact">Contact</a>

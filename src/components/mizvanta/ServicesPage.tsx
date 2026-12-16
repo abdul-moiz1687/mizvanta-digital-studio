@@ -23,7 +23,7 @@ type SceneApi = {
   keyLight: PointLight;
 };
 
-const services = [
+export const services = [
   {
     name: "Website Design & Development",
     index: "01",
